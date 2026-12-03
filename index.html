@@ -1,1 +1,451 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Перепустка">
+    <title>Перепустка в гуртожиток</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --page-bg: #F2F4F6;
+            --card-bg: #E9F3D3;
+            --ink-strong: #243214;
+            --ink-label: #55693D;
+            --ink-value: #3A4B26;
+            --line: #BFDA94;
+            --badge-bg: #BCD56A;
+            --marquee-bg: #6A9F2A;
+            --accent: #2B87D3;
+            --accent-bg: #EAF5FC;
+            --nav-idle: #9AA3AF;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { background-color: var(--page-bg); }
+
+        body {
+            background-color: var(--page-bg);
+            color: #1A1A1A;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-top: calc(
+                var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px))
+                + var(--tg-content-safe-area-inset-top, 0px)
+                + 14px
+            );
+            padding-bottom: calc(
+                var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 104px
+            );
+            padding-left: 16px;
+            padding-right: 16px;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #111;
+            letter-spacing: -0.6px;
+        }
+
+        .pass-card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 26px 0 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(30, 50, 10, 0.06);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-height: 590px;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 28px;        /* ← було 17px: збільшуйте число, щоб опустити герб нижче */
+            right: 10px;       /* ← було -8px: збільшуйте число (напр. 5px, 12px, 20px), щоб посунути вліво */
+            width: 245px;     /* ← було 262px: зменшуйте число, щоб зменшити герб */
+            height: 245px;    /* ← має збігатися з width */
+            object-fit: contain;
+            pointer-events: none;
+            z-index: 1;
+            filter: saturate(140%) brightness(95%);   /* ← керування синім відтінком та насиченістю */
+            opacity: 0.20;  /* ← прозорість (від 0.12 до 0.28) */
+            mix-blend-mode: multiply;
+        }
+
+        .dorm-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 62px;
+            height: 62px;
+            background-color: var(--badge-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        .dorm-badge-num {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 40px;
+            font-weight: 600;
+            color: #243214;
+            line-height: 1;
+            display: inline-block;
+            letter-spacing: 0;
+            transform: scale(1.2, 1.25);
+            transform-origin: center;
+        }
+
+        .dorm-badge.two-digits .dorm-badge-num {
+            font-size: 30px;
+            letter-spacing: -1px;
+            transform: scale(1.05, 1.2);
+        }
+
+        .card-content {
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-header {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.14;
+            letter-spacing: -0.4px;
+            color: var(--ink-strong);
+            margin-bottom: 24px;
+            padding-right: 72px;
+        }
+
+        .info-block { margin-bottom: 18px; }
+
+        .info-label {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--ink-label);
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-size: 17.5px;
+            font-weight: 600;
+            color: var(--ink-value);
+            letter-spacing: -0.1px;
+            overflow-wrap: anywhere;
+        }
+
+        .divider {
+            height: 2px;
+            border-radius: 1px;
+            background-color: var(--line);
+            margin: 20px 0;
+        }
+
+        .university-name {
+            font-size: 17.5px;
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: 0.2px;
+            color: var(--ink-label);
+            margin-bottom: 20px;
+        }
+
+        .marquee-wrapper {
+            background-color: var(--marquee-bg);
+            color: #fff;
+            padding: 8px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 22px;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 14s linear infinite;
+            will-change: transform;
+        }
+
+        .marquee-group {
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        .marquee-item {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            padding-right: 12px;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track { animation: none; }
+        }
+
+        .student-name {
+            padding: 0 24px;
+            font-size: 27px;
+            font-weight: 400;
+            line-height: 1.22;
+            letter-spacing: 0.4px;
+            color: #2A3818;
+            position: relative;
+            z-index: 2;
+            overflow-wrap: anywhere;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 14px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.96);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+            z-index: 10;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--nav-idle);
+            font-size: 10.5px;
+            font-weight: 500;
+            padding: 7px 4px;
+            border-radius: 24px;
+            transition: background-color 0.2s, color 0.2s;
+            cursor: pointer;
+            flex: 1;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .nav-item svg {
+            width: 23px;
+            height: 23px;
+            margin-bottom: 3px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-item.active {
+            background-color: var(--accent-bg);
+            color: var(--accent);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-title">Документи</div>
+
+    <div class="pass-card">
+        <div class="dorm-badge" id="dorm-badge-wrap">
+            <span class="dorm-badge-num" id="dorm-badge"></span>
+        </div>
+
+        <img src="./gerb.png" alt="" class="watermark" onerror="this.style.display='none'">
+
+        <div class="card-content">
+            <div class="card-header">Перепустка<br>в гуртожиток</div>
+            <div class="info-block">
+                <div class="info-label">Гуртожиток:</div>
+                <div class="info-value" id="dorm-info"></div>
+            </div>
+            <div class="info-block">
+                <div class="info-label">Дійсний до:</div>
+                <div class="info-value" id="valid-date"></div>
+            </div>
+            <div class="info-block">
+                <div class="info-label">Проживає в:</div>
+                <div class="info-value" id="room-number"></div>
+            </div>
+            <div class="divider"></div>
+            <div class="university-name">
+                Національний університет<br>«Львівська політехніка»
+            </div>
+        </div>
+
+        <div class="marquee-wrapper">
+            <div class="marquee-track" id="marquee-track"></div>
+        </div>
+
+        <div class="student-name" id="student-name"></div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Головна</span>
+        </div>
+        <div class="nav-item active">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Документи</span>
+        </div>
+        <div class="nav-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Розклад</span>
+        </div>
+        <div class="nav-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Сервіси</span>
+        </div>
+        <div class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Профіль</span>
+        </div>
+    </nav>
+
+    <script>
+        (function () {
+            const tg = (window.Telegram && window.Telegram.WebApp) || null;
+
+            if (tg) {
+                try { tg.ready(); } catch (e) {}
+                try { tg.expand(); } catch (e) {}
+                try {
+                    const mobile = ['ios', 'android'].includes(tg.platform);
+                    const supported = tg.isVersionAtLeast ? tg.isVersionAtLeast('8.0') : false;
+                    if (mobile && supported && tg.requestFullscreen) tg.requestFullscreen();
+                } catch (e) {}
+                try { if (tg.setHeaderColor) tg.setHeaderColor('#F2F4F6'); } catch (e) {}
+                try { if (tg.setBackgroundColor) tg.setBackgroundColor('#F2F4F6'); } catch (e) {}
+                try { if (tg.setBottomBarColor) tg.setBottomBarColor('#F2F4F6'); } catch (e) {}
+            }
+
+            const NAMES = [
+                "Олександр Вікторович Коваленко",
+                "Максим Сергійович Бондаренко",
+                "Артем Олегович Мельник",
+                "Данило Андрійович Ткаченко",
+                "Богдан Ігорович Савченко",
+                "Назар Романович Кравчук"
+            ];
+            const DORMS = [
+                { num: "1", addr: "вул. Бой-Желенського 14" },
+                { num: "3", addr: "вул. Івана Карпинця 27" },
+                { num: "4", addr: "вул. Академіка А. Сахарова 25" },
+                { num: "5", addr: "вул. Лукаша 4В" },
+                { num: "6", addr: "вул. Академіка А. Сахарова 27" },
+                { num: "7", addr: "вул. Лукаша 1" },
+                { num: "8", addr: "вул. Академіка А. Сахарова 23" },
+                { num: "9", addr: "вул. Лукаша 2" },
+                { num: "10", addr: "вул. Відкрита 1" },
+                { num: "11", addr: "вул. Лукаша 5" },
+                { num: "12", addr: "вул. Академіка Лазаренка 38" },
+                { num: "14", addr: "вул. Академіка Лазаренка 40" },
+                { num: "15", addr: "вул. Академіка Лазаренка 42" },
+                { num: "17", addr: "вул. Івана Пулюя 33а" },
+                { num: "20", addr: "вул. Під Голоском 20" }
+            ];
+            const ROOMS = ["114а", "208б", "315", "412а", "509б", "324"];
+            const DEFAULT_DATE = "31.08.2027";
+            const STORAGE_KEY = "dorm_pass_defaults_v3";
+
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+            function getDefaults() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+                    if (saved && saved.name && saved.dorm && saved.room) return saved;
+                } catch (e) {}
+                const fresh = { name: pick(NAMES), dorm: pick(DORMS), room: pick(ROOMS) };
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)); } catch (e) {}
+                return fresh;
+            }
+
+            const clean = (value, max) =>
+                (value || "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+
+            const params = new URLSearchParams(window.location.search);
+            const hasCustom = ["name", "dorm_num", "dorm_addr", "room"].some((k) => params.get(k));
+            const defaults = hasCustom ? { name: NAMES[0], dorm: DORMS[0], room: ROOMS[0] } : getDefaults();
+
+            const name = clean(params.get("name"), 60) || defaults.name;
+            const dormNum = clean(params.get("dorm_num"), 3) || defaults.dorm.num;
+            const dormAddr = clean(params.get("dorm_addr"), 60) || defaults.dorm.addr;
+            const room = clean(params.get("room"), 8) || defaults.room;
+            const rawDate = clean(params.get("date"), 10);
+            const date = /^\d{2}\.\d{2}\.\d{4}$/.test(rawDate) ? rawDate : DEFAULT_DATE;
+
+            const nameEl = document.getElementById("student-name");
+            nameEl.replaceChildren();
+            name.split(" ").slice(0, 4).forEach((part, i) => {
+                if (i) nameEl.appendChild(document.createElement("br"));
+                nameEl.appendChild(document.createTextNode(part));
+            });
+
+            document.getElementById("dorm-badge").textContent = dormNum;
+            if (dormNum.length > 1) document.getElementById("dorm-badge-wrap").classList.add("two-digits");
+            document.getElementById("dorm-info").textContent = dormNum + " (" + dormAddr + ")";
+            document.getElementById("room-number").textContent = room;
+            document.getElementById("valid-date").textContent = date;
+
+            const track = document.getElementById("marquee-track");
+            const text = "\u2022 Перепустка дійсна до " + date;
+            for (let g = 0; g < 2; g++) {
+                const group = document.createElement("div");
+                group.className = "marquee-group";
+                for (let i = 0; i < 4; i++) {
+                    const item = document.createElement("span");
+                    item.className = "marquee-item";
+                    item.textContent = text;
+                    group.appendChild(item);
+                }
+                track.appendChild(group);
+            }
+
+            document.querySelectorAll(".nav-item").forEach((el) => {
+                el.addEventListener("click", () => {
+                    document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+                    el.classList.add("active");
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
