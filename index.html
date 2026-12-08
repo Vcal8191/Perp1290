@@ -460,466 +460,696 @@
             height: 34px;
             border: 3px solid #DCE3EC;
             border-top-color: var(--accent);
-            border<!DOCTYPE html>
-<html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Перепустка">
-    <title>Перепустка в гуртожиток</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --page-bg: #F2F4F6;
-            --card-bg: #E9F3D3;
-            --ink-strong: #243214;
-            --ink-label: #55693D;
-            --ink-value: #3A4B26;
-            --line: #BFDA94;
-            --badge-bg: #BCD56A;
-            --marquee-bg: #6A9F2A;
-            --accent: #2B87D3;
-            --accent-bg: #EAF5FC;
-            --nav-idle: #9AA3AF;
-            --lpnu-blue: #1C4E9C;
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+            margin-bottom: 14px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
-        html { background-color: var(--page-bg); }
-
-        body {
-            background-color: var(--page-bg);
-            color: #1A1A1A;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            min-height: 100dvh;
-            padding-top: calc(
-                var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px))
-                + var(--tg-content-safe-area-inset-top, 52px)
-                + 10px
-            );
-            padding-bottom: calc(
-                var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 104px
-            );
-            padding-left: 16px;
-            padding-right: 16px;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
+        .loader-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 4px;
         }
 
-        .tab-view {
-            display: none;
-            flex-direction: column;
-            flex-grow: 1;
-            animation: fadeIn 0.16s ease-out;
+        .loader-sub {
+            font-size: 13.5px;
+            color: #8C95A2;
         }
 
-        .tab-view.active {
-            display: flex;
+        /* ───────────── ВКЛАДКА: СЕРВІСИ ───────────── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0.65; transform: translateY(3px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .page-title {
-            font-size: 30px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: #111;
-            letter-spacing: -0.6px;
-        }
-
-        /* ───────────── ВКЛАДКА: ДОКУМЕНТИ (ПЕРЕПУСТКА) ───────────── */
-        .pass-card {
-            background-color: var(--card-bg);
-            border-radius: 24px;
-            padding: 26px 0 28px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 6px 24px rgba(30, 50, 10, 0.06);
-            flex-grow: 1;
+        .service-card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 18px 16px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            max-height: 590px;
+            min-height: 124px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            cursor: pointer;
+            transition: transform 0.12s;
         }
 
-        .watermark {
-            position: absolute;
-            top: 28px;
-            right: 10px;
-            width: 245px;
-            height: 245px;
-            object-fit: contain;
-            pointer-events: none;
-            z-index: 1;
-            filter: saturate(140%) brightness(95%);
-            opacity: 0.20;
-            mix-blend-mode: multiply;
+        .service-card:active {
+            transform: scale(0.97);
         }
 
-        .dorm-badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 62px;
-            height: 62px;
-            background-color: var(--badge-bg);
+        .service-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            margin-bottom: 14px;
+        }
+
+        .service-name {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #1F3B6D;
+            line-height: 1.28;
+        }
+
+        /* ───────────── ВКЛАДКА: ПРОФІЛЬ ───────────── */
+        .profile-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 24px 16px 20px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            margin-bottom: 14px;
+        }
+
+        .avatar-circle {
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
+            background: #D8DCE3;
+            color: #263E7A;
+            font-size: 24px;
+            font-weight: 600;
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 3;
-            overflow: hidden;
+            margin: 0 auto 12px;
         }
 
-        .dorm-badge-num {
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            font-size: 40px;
+        .profile-name {
+            font-size: 20px;
             font-weight: 600;
-            color: #243214;
-            line-height: 1;
-            display: inline-block;
-            letter-spacing: 0;
-            transform: scale(1.2, 1.25);
-            transform-origin: center;
+            color: #1F3B6D;
+            margin-bottom: 4px;
         }
 
-        .dorm-badge.two-digits .dorm-badge-num {
-            font-size: 30px;
-            letter-spacing: -1px;
-            transform: scale(1.05, 1.2);
+        .profile-email {
+            font-size: 13.5px;
+            color: #6B7280;
+            margin-bottom: 18px;
         }
 
-        .card-content {
-            padding: 0 24px;
-            position: relative;
-            z-index: 2;
+        .profile-divider {
+            height: 1px;
+            background: #EEF1F5;
+            margin-bottom: 16px;
         }
 
-        .card-header {
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.14;
-            letter-spacing: -0.4px;
-            color: var(--ink-strong);
-            margin-bottom: 24px;
-            padding-right: 72px;
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
         }
 
-        .info-block { margin-bottom: 18px; }
-
-        .info-label {
-            font-size: 16px;
-            font-weight: 500;
-            color: var(--ink-label);
-            margin-bottom: 3px;
-        }
-
-        .info-value {
-            font-size: 17.5px;
+        .stat-label {
+            font-size: 10.5px;
             font-weight: 600;
-            color: var(--ink-value);
-            letter-spacing: -0.1px;
-            overflow-wrap: anywhere;
-        }
-
-        .divider {
-            height: 2px;
-            border-radius: 1px;
-            background-color: var(--line);
-            margin: 20px 0;
-        }
-
-        .university-name {
-            font-size: 17.5px;
-            font-weight: 400;
-            line-height: 1.4;
-            letter-spacing: 0.2px;
-            color: var(--ink-label);
-            margin-bottom: 20px;
-        }
-
-        .marquee-wrapper {
-            background-color: var(--marquee-bg);
-            color: #fff;
-            padding: 8px 0;
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            z-index: 2;
-            margin-bottom: 22px;
-        }
-
-        .marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marquee 14s linear infinite;
-            will-change: transform;
-        }
-
-        .marquee-group {
-            display: flex;
-            flex-shrink: 0;
-        }
-
-        .marquee-item {
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.2px;
-            padding-right: 12px;
-        }
-
-        @keyframes marquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .marquee-track { animation: none; }
-        }
-
-        .student-name {
-            padding: 0 24px;
-            font-size: 27px;
-            font-weight: 400;
-            line-height: 1.22;
+            color: #9CA3AF;
+            text-transform: uppercase;
             letter-spacing: 0.4px;
-            color: #2A3818;
-            position: relative;
-            z-index: 2;
-            overflow-wrap: anywhere;
+            margin-bottom: 4px;
         }
 
-        /* ───────────── ВКЛАДКА: ГОЛОВНА ───────────── */
-        .uni-header {
-            font-size: 20px;
-            font-weight: 600;
-            line-height: 1.28;
-            color: var(--lpnu-blue);
-            margin-bottom: 22px;
-        }
-
-        .section-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .section-title {
-            font-size: 20px;
+        .stat-val {
+            font-size: 15px;
             font-weight: 600;
             color: #1F2937;
         }
 
-        .section-link {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--accent);
-            cursor: pointer;
+        .menu-group {
+            background: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            margin-bottom: 12px;
         }
 
-        .carousel-scroll {
+        .menu-row {
             display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 16px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .menu-row:active {
+            background: #F8FAFC;
+        }
+
+        .menu-row + .menu-row {
+            border-top: 1px solid #F1F4F8;
+        }
+
+        .menu-left {
+            display: flex;
+            align-items: center;
             gap: 12px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: none;
-            margin: 0 -16px;
-            padding: 0 16px 8px;
-        }
-
-        .carousel-scroll::-webkit-scrollbar { display: none; }
-
-        .event-card {
-            flex: 0 0 88%;
-            scroll-snap-align: start;
-            background: #FFFFFF;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-            cursor: pointer;
-        }
-
-        .event-banner {
-            background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
-            padding: 14px 16px;
-            border-bottom: 1px solid #EEF2F6;
-        }
-
-        .event-tag {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            color: #1E3A8A;
-            background: #DBEAFE;
-            padding: 2px 7px;
-            border-radius: 6px;
-            margin-bottom: 6px;
-        }
-
-        .event-banner-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: #111827;
-            line-height: 1.3;
-            margin-bottom: 4px;
-        }
-
-        .event-org {
-            font-size: 10.5px;
-            color: #6B7280;
-            margin-bottom: 8px;
-        }
-
-        .speakers-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .speaker-pill {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            background: #FFFFFF;
-            padding: 3px 8px 3px 3px;
-            border-radius: 20px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-        }
-
-        .speaker-dot {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: #1C4E9C;
-            color: #fff;
-            font-size: 9px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .speaker-name {
-            font-size: 10px;
-            font-weight: 600;
-            color: #374151;
-        }
-
-        .event-caption {
-            padding: 12px 16px 14px;
-            font-size: 14.5px;
+            font-size: 15.5px;
             font-weight: 500;
-            color: var(--lpnu-blue);
-            line-height: 1.35;
+            color: #1F2937;
         }
 
-        .carousel-dots {
+        .menu-left svg {
+            width: 20px;
+            height: 20px;
+            stroke: #374151;
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .menu-right {
             display: flex;
-            justify-content: center;
+            align-items: center;
             gap: 6px;
-            margin: 8px 0 22px;
-        }
-
-        .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #D1D5DB;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .dot.active {
-            background: var(--accent);
-            transform: scale(1.15);
-        }
-
-        .news-card {
-            flex: 0 0 88%;
-            scroll-snap-align: start;
-            background: #FFFFFF;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-            cursor: pointer;
-        }
-
-        .news-cover {
-            height: 135px;
-            background: linear-gradient(125deg, #27374D 0%, #3E5879 55%, #1C4E9C 100%);
-            position: relative;
-            display: flex;
-            align-items: flex-end;
-            padding: 12px 16px;
-            color: #fff;
-        }
-
-        .news-cover.alt {
-            background: linear-gradient(125deg, #1E3A8A 0%, #2563EB 60%, #38BDF8 100%);
-        }
-
-        .news-cover-badge {
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(6px);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .news-body {
-            padding: 12px 16px 16px;
-        }
-
-        .news-meta {
-            font-size: 10.5px;
-            font-weight: 600;
+            font-size: 14.5px;
             color: #8C95A2;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-            margin-bottom: 6px;
-            line-height: 1.3;
         }
 
-        .news-title {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--lpnu-blue);
-            line-height: 1.35;
+        .app-version {
+            text-align: center;
+            font-size: 12.5px;
+            color: #9CA3AF;
+            margin-top: 6px;
         }
 
-        /* ───────────── ВКЛАДКА: РОЗКЛАД ───────────── */
-        .schedule-loader {
-            flex-grow: 1;
+        /* Спливаюча заглушка (Toast) */
+        .toast {
+            position: fixed;
+            top: calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + 58px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: rgba(24, 32, 44, 0.92);
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 50;
+            white-space: nowrap;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ───────────── НИЖНЯ ПАНЕЛЬ НАВІГАЦІЇ ───────────── */
+        .bottom-nav {
+            position: fixed;
+            bottom: calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 14px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.96);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+            z-index: 10;
+        }
+
+        .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding-bottom: 60px;
-            color: #6B7280;
+            color: var(--nav-idle);
+            font-size: 10.5px;
+            font-weight: 500;
+            padding: 7px 4px;
+            border-radius: 24px;
+            transition: background-color 0.2s, color 0.2s;
+            cursor: pointer;
+            flex: 1;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
-        .spinner {
-            width: 34px;
-            height: 34px;
-            border: 3px solid #DCE3EC;
-            border-top-color: var(--accent);
-            border
+        .nav-item svg {
+            width: 23px;
+            height: 23px;
+            margin-bottom: 3px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-item.active {
+            background-color: var(--accent-bg);
+            color: var(--accent);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toast">Сервіс тимчасово недоступний</div>
+
+    <!-- 1. ВКЛАДКА: ГОЛОВНА -->
+    <section class="tab-view" id="tab-home">
+        <div class="uni-header">Національний університет<br>«Львівська політехніка»</div>
+
+        <div class="section-row">
+            <div class="section-title">Найближчі події</div>
+            <div class="section-link" onclick="showToast('Завантаження всіх подій...')">Всі події &rsaquo;</div>
+        </div>
+
+        <div class="carousel-scroll" id="events-carousel">
+            <div class="event-card" onclick="showToast('Деталі заходу завантажуються...')">
+                <div class="event-banner">
+                    <span class="event-tag">EGAL-I</span>
+                    <div class="event-banner-title">Захід із налагодження партнерства між бізнесом та академічною спільнотою для українських студентів</div>
+                    <div class="event-org">Організатори: Web2Learn, Національний університет «Львівська політехніка»</div>
+                    <div class="speakers-row">
+                        <div class="speaker-pill"><span class="speaker-dot">ЮК</span><span class="speaker-name">Юлія Кравчук</span></div>
+                        <div class="speaker-pill"><span class="speaker-dot">КК</span><span class="speaker-name">Ксенія Клюєва</span></div>
+                        <div class="speaker-pill"><span class="speaker-dot">МР</span><span class="speaker-name">Марія Романова</span></div>
+                    </div>
+                </div>
+                <div class="event-caption">Запрошуємо долучитися до заходу з налагодження партнерства між бізнесом та академічною спільнотою для українсь...</div>
+            </div>
+
+            <div class="event-card" onclick="showToast('Деталі заходу завантажуються...')">
+                <div class="event-banner">
+                    <span class="event-tag">LPNU TECH</span>
+                    <div class="event-banner-title">Ярмарок кар'єри та стажувань для студентів технічних спеціальностей у Львівській політехніці</div>
+                    <div class="event-org">Організатори: Центр кар'єри та працевлаштування НУ «ЛП»</div>
+                    <div class="speakers-row">
+                        <div class="speaker-pill"><span class="speaker-dot">АМ</span><span class="speaker-name">Андрій Мельник</span></div>
+                        <div class="speaker-pill"><span class="speaker-dot">ОС</span><span class="speaker-name">Олена Савчук</span></div>
+                    </div>
+                </div>
+                <div class="event-caption">Зустріч із представниками провідних ІТ-компаній та інженерних підприємств Львова в головному корпусі...</div>
+            </div>
+        </div>
+
+        <div class="carousel-dots" id="events-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <div class="section-row">
+            <div class="section-title">Новини</div>
+            <div class="section-link" onclick="showToast('Завантаження архіву новин...')">Всі новини &rsaquo;</div>
+        </div>
+
+        <div class="carousel-scroll">
+            <div class="news-card" onclick="showToast('Відкриття новини...')">
+                <div class="news-cover">
+                    <span class="news-cover-badge">Головний корпус • Актова зала</span>
+                </div>
+                <div class="news-body">
+                    <div class="news-meta">4 ГРУД. 2026, 15:38 — ІГОР ГОЛОД, ЦЕНТР КОМУНІКАЦІЙ ЛЬВІВСЬКОЇ ПОЛІТЕХНІКИ</div>
+                    <div class="news-title">У Львівській політехніці розповіли про оподаткування грантів, стипендій і майна фізичних осіб</div>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="showToast('Відкриття новини...')">
+                <div class="news-cover alt">
+                    <span class="news-cover-badge">Студентське містечко</span>
+                </div>
+                <div class="news-body">
+                    <div class="news-meta">2 ГРУД. 2026, 11:15 — ПРЕССЛУЖБА УНІВЕРСИТЕТУ</div>
+                    <div class="news-title">Оновлено правила користування електронними перепустками в гуртожитках студмістечка</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ВКЛАДКА: ДОКУМЕНТИ -->
+    <section class="tab-view active" id="tab-docs">
+        <div class="page-title">Документи</div>
+
+        <div class="pass-card">
+            <div class="dorm-badge" id="dorm-badge-wrap">
+                <span class="dorm-badge-num" id="dorm-badge"></span>
+            </div>
+
+            <img src="./gerb.png" alt="" class="watermark" onerror="this.style.display='none'">
+
+            <div class="card-content">
+                <div class="card-header">Перепустка<br>в гуртожиток</div>
+                <div class="info-block">
+                    <div class="info-label">Гуртожиток:</div>
+                    <div class="info-value" id="dorm-info"></div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Дійсний до:</div>
+                    <div class="info-value" id="valid-date"></div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Проживає в:</div>
+                    <div class="info-value" id="room-number"></div>
+                </div>
+                <div class="divider"></div>
+                <div class="university-name">
+                    Національний університет<br>«Львівська політехніка»
+                </div>
+            </div>
+
+            <div class="marquee-wrapper">
+                <div class="marquee-track" id="marquee-track"></div>
+            </div>
+
+            <div class="student-name" id="student-name"></div>
+        </div>
+    </section>
+
+    <!-- 3. ВКЛАДКА: РОЗКЛАД -->
+    <section class="tab-view" id="tab-schedule">
+        <div class="page-title">Розклад</div>
+        <div class="schedule-loader">
+            <div class="spinner"></div>
+            <div class="loader-title">Дані завантажуються...</div>
+            <div class="loader-sub">Синхронізація з системою розкладу занять</div>
+        </div>
+    </section>
+
+    <!-- 4. ВКЛАДКА: СЕРВІСИ -->
+    <section class="tab-view" id="tab-services">
+        <div class="page-title">Сервіси</div>
+
+        <svg width="0" height="0" style="position:absolute; pointer-events:none;">
+            <defs>
+                <linearGradient id="lpnu-grad" x1="0%" y1="0%" x2="30%" y2="100%">
+                    <stop offset="0%" stop-color="#87C954"/>
+                    <stop offset="50%" stop-color="#38B28E"/>
+                    <stop offset="100%" stop-color="#1E8BB8"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <div class="services-grid">
+            <div class="service-card" onclick="showToast('Поселення вступників наразі закрите')">
+                <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+                    <path d="M10 17.5V29C10 29.8 10.7 30.5 11.5 30.5H26.5C27.3 30.5 28 29.8 28 29V9.5C28 8.7 27.3 8 26.5 8H17.5" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 30.5V24.5H21.5V30.5" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="20.5" y="13" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <rect x="20.5" y="18" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <rect x="15" y="18" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <circle cx="11.5" cy="11" r="5.5" stroke="url(#lpnu-grad)" stroke-width="2"/>
+                    <path d="M10.4 9.6L11.7 8.6V13.4" stroke="url(#lpnu-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="service-name">Поселення вступників</div>
+            </div>
+
+            <div class="service-card" onclick="showToast('Сервіс поселення студентів тимчасово недоступний')">
+                <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+                    <path d="M12 10.5V9.5C12 8.7 12.7 8 13.5 8H26.5C27.3 8 28 8.7 28 9.5V29C28 29.8 27.3 30.5 26.5 30.5H13.5C12.7 30.5 12 29.8 12 29V22" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 30.5V24.5H22.5V30.5" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="17" y="13" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <rect x="21.5" y="13" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <rect x="21.5" y="18" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <path d="M6.5 16.5H16.5M13.5 13.5L16.8 16.5L13.5 19.5" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="service-name">Поселення студентів</div>
+            </div>
+
+            <div class="service-card" onclick="showToast('Розділ Колегії та профкому оновлюється')">
+                <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+                    <path d="M10.5 7.5L25.5 26.5C26.2 27.4 25.6 28.8 24.4 28.8H22.2L10.5 13.5V7.5Z" stroke="url(#lpnu-grad)" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path d="M25.5 7.5L10.5 26.5C9.8 27.4 10.4 28.8 11.6 28.8H13.8L25.5 13.5V7.5Z" stroke="url(#lpnu-grad)" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path d="M13 11.5H23V18.5C23 22 18 24.5 18 24.5C18 24.5 13 22 13 18.5V11.5Z" fill="#FFFFFF" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M16 16.5H20M18 14.5V19.5" stroke="url(#lpnu-grad)" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <div class="service-name">Сервіси Колегії та профкому</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ВКЛАДКА: ПРОФІЛЬ -->
+    <section class="tab-view" id="tab-profile">
+        <div class="page-title">Профіль</div>
+
+        <div class="profile-card">
+            <div class="avatar-circle" id="profile-initials">ВК</div>
+            <div class="profile-name" id="profile-fullname">Вадим Кавчак</div>
+            <div class="profile-email" id="profile-email">vadym.kavchak.oi.2026@lpnu.ua</div>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-stats">
+                <div>
+                    <div class="stat-label">ІНСТИТУТ</div>
+                    <div class="stat-val" id="profile-inst">ІКНІ</div>
+                </div>
+                <div>
+                    <div class="stat-label">ГРУПА</div>
+                    <div class="stat-val" id="profile-group">ОІ-16</div>
+                </div>
+                <div>
+                    <div class="stat-label">ФОРМА</div>
+                    <div class="stat-val">Денна</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <div class="menu-row" onclick="showToast('Підтримка в Діскорд: недоступно в демо')">
+                <div class="menu-left">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.2-2.3 3.7"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
+                    <span>Підтримка в Діскорд</span>
+                </div>
+                <div class="menu-right">&rsaquo;</div>
+            </div>
+
+            <div class="menu-row" onclick="showToast('Мова інтерфейсу: Українська')">
+                <div class="menu-left">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+                    <span>Мова</span>
+                </div>
+                <div class="menu-right"><span>Українська</span> &rsaquo;</div>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <div class="menu-row" onclick="showToast('Вихід з акаунту заблоковано')">
+                <div class="menu-left">
+                    <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                    <span>Вийти</span>
+                </div>
+                <div class="menu-right">&rsaquo;</div>
+            </div>
+        </div>
+
+        <div class="app-version">1.3.1</div>
+    </section>
+
+    <!-- НИЖНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
+    <nav class="bottom-nav">
+        <div class="nav-item" data-target="tab-home">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Головна</span>
+        </div>
+        <div class="nav-item active" data-target="tab-docs">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Документи</span>
+        </div>
+        <div class="nav-item" data-target="tab-schedule">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Розклад</span>
+        </div>
+        <div class="nav-item" data-target="tab-services">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Сервіси</span>
+        </div>
+        <div class="nav-item" data-target="tab-profile">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Профіль</span>
+        </div>
+    </nav>
+
+    <script>
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+        }
+
+        (function () {
+            const tg = (window.Telegram && window.Telegram.WebApp) || null;
+
+            if (tg) {
+                try { tg.ready(); } catch (e) {}
+                try { tg.expand(); } catch (e) {}
+                try {
+                    const mobile = ['ios', 'android'].includes(tg.platform);
+                    const supported = tg.isVersionAtLeast ? tg.isVersionAtLeast('8.0') : false;
+                    if (mobile && supported && tg.requestFullscreen) tg.requestFullscreen();
+                } catch (e) {}
+                try { if (tg.setHeaderColor) tg.setHeaderColor('#F2F4F6'); } catch (e) {}
+                try { if (tg.setBackgroundColor) tg.setBackgroundColor('#F2F4F6'); } catch (e) {}
+                try { if (tg.setBottomBarColor) tg.setBottomBarColor('#F2F4F6'); } catch (e) {}
+            }
+
+            const NAMES = [
+                "Олександр Вікторович Коваленко",
+                "Максим Сергійович Бондаренко",
+                "Артем Олегович Мельник",
+                "Данило Андрійович Ткаченко",
+                "Богдан Ігорович Савченко",
+                "Назар Романович Кравчук"
+            ];
+            const DORMS = [
+                { num: "1", addr: "вул. Бой-Желенського 14" },
+                { num: "3", addr: "вул. Івана Карпинця 27" },
+                { num: "4", addr: "вул. Академіка А. Сахарова 25" },
+                { num: "5", addr: "вул. Лукаша 4В" },
+                { num: "6", addr: "вул. Академіка А. Сахарова 27" },
+                { num: "7", addr: "вул. Лукаша 1" },
+                { num: "8", addr: "вул. Академіка А. Сахарова 23" },
+                { num: "9", addr: "вул. Лукаша 2" },
+                { num: "10", addr: "вул. Відкрита 1" },
+                { num: "11", addr: "вул. Лукаша 5" },
+                { num: "12", addr: "вул. Академіка Лазаренка 38" },
+                { num: "14", addr: "вул. Академіка Лазаренка 40" },
+                { num: "15", addr: "вул. Академіка Лазаренка 42" },
+                { num: "17", addr: "вул. Івана Пулюя 33а" },
+                { num: "20", addr: "вул. Під Голоском 20" }
+            ];
+            const ROOMS = ["114а", "208б", "315", "412а", "509б", "324"];
+            const ACADEMIC_PROFILES = [
+                { inst: "ІКНІ", group: "ОІ-16", code: "oi" },
+                { inst: "ІКНІ", group: "КН-12", code: "kn" },
+                { inst: "ІКТА", group: "КІ-14", code: "ki" },
+                { inst: "ІАРД", group: "АР-11", code: "ar" },
+                { inst: "ІНЕМ", group: "МЕ-15", code: "me" }
+            ];
+
+            const DEFAULT_DATE = "31.08.2027";
+            const STORAGE_KEY = "dorm_pass_defaults_v4";
+
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+            function getDefaults() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+                    if (saved && saved.name && saved.dorm && saved.room && saved.acad) return saved;
+                } catch (e) {}
+                const fresh = {
+                    name: pick(NAMES),
+                    dorm: pick(DORMS),
+                    room: pick(ROOMS),
+                    acad: pick(ACADEMIC_PROFILES)
+                };
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)); } catch (e) {}
+                return fresh;
+            }
+
+            const clean = (value, max) =>
+                (value || "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+
+            const params = new URLSearchParams(window.location.search);
+            const defaults = getDefaults();
+
+            const name = clean(params.get("name"), 60) || defaults.name;
+            const dormNum = clean(params.get("dorm_num"), 3) || defaults.dorm.num;
+            const dormAddr = clean(params.get("dorm_addr"), 60) || defaults.dorm.addr;
+            const room = clean(params.get("room"), 8) || defaults.room;
+            const rawDate = clean(params.get("date"), 10);
+            const date = /^\d{2}\.\d{2}\.\d{4}$/.test(rawDate) ? rawDate : DEFAULT_DATE;
+
+            // Заповнення перепустки
+            const nameEl = document.getElementById("student-name");
+            nameEl.replaceChildren();
+            const parts = name.split(" ").slice(0, 4);
+            parts.forEach((part, i) => {
+                if (i) nameEl.appendChild(document.createElement("br"));
+                nameEl.appendChild(document.createTextNode(part));
+            });
+
+            document.getElementById("dorm-badge").textContent = dormNum;
+            if (dormNum.length > 1) document.getElementById("dorm-badge-wrap").classList.add("two-digits");
+            document.getElementById("dorm-info").textContent = dormNum + " (" + dormAddr + ")";
+            document.getElementById("room-number").textContent = room;
+            document.getElementById("valid-date").textContent = date;
+
+            // Синхронізація профілю з ПІБ
+            function translit(str) {
+                const map = {
+                    'а':'a','б':'b','в':'v','г':'h','ґ':'g','д':'d','е':'e','є':'ie','ж':'zh','з':'z',
+                    'и':'y','і':'i','ї':'i','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p',
+                    'р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh',
+                    'щ':'shch','ь':'','ю':'iu','я':'ia'
+                };
+                return str.toLowerCase().split('').map(c => map[c] !== undefined ? map[c] : (/[a-z]/.test(c) ? c : '')).join('');
+            }
+
+            const firstName = parts[0] || "Студент";
+            const lastName = parts.length >= 3 ? parts[2] : (parts[1] || "");
+            const shortFullName = (firstName + " " + lastName).trim();
+            const initials = ((firstName[0] || "") + (lastName[0] || "")).toUpperCase() || "СТ";
+            const acad = defaults.acad || ACADEMIC_PROFILES[0];
+            const emailPrefix = [translit(firstName), translit(lastName)].filter(Boolean).join(".") || "student";
+
+            document.getElementById("profile-initials").textContent = initials;
+            document.getElementById("profile-fullname").textContent = shortFullName;
+            document.getElementById("profile-email").textContent = `${emailPrefix}.${acad.code}.2026@lpnu.ua`;
+            document.getElementById("profile-inst").textContent = acad.inst;
+            document.getElementById("profile-group").textContent = acad.group;
+
+            // Біжучий рядок
+            const track = document.getElementById("marquee-track");
+            const text = "\u2022 Перепустка дійсна до " + date;
+            for (let g = 0; g < 2; g++) {
+                const group = document.createElement("div");
+                group.className = "marquee-group";
+                for (let i = 0; i < 4; i++) {
+                    const item = document.createElement("span");
+                    item.className = "marquee-item";
+                    item.textContent = text;
+                    group.appendChild(item);
+                }
+                track.appendChild(group);
+            }
+
+            // Перемикання вкладок
+            document.querySelectorAll(".nav-item").forEach((el) => {
+                el.addEventListener("click", () => {
+                    const targetId = el.getAttribute("data-target");
+                    document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+                    el.classList.add("active");
+                    document.querySelectorAll(".tab-view").forEach((v) => v.classList.remove("active"));
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) targetEl.classList.add("active");
+                });
+            });
+
+            // Індикатори каруселі подій на Головній
+            const eventsCarousel = document.getElementById("events-carousel");
+            const eventDots = document.querySelectorAll("#events-dots .dot");
+            if (eventsCarousel && eventDots.length) {
+                eventsCarousel.addEventListener("scroll", () => {
+                    const idx = Math.round(eventsCarousel.scrollLeft / (eventsCarousel.offsetWidth * 0.85));
+                    eventDots.forEach((d, i) => d.classList.toggle("active", i === idx));
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
