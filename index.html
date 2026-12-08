@@ -811,33 +811,66 @@
         </div>
     </section>
 
-    <!-- 4. ВКЛАДКА: СЕРВІСИ -->
+<!-- 4. ВКЛАДКА: СЕРВІСИ -->
     <section class="tab-view" id="tab-services">
         <div class="page-title">Сервіси</div>
+
+        <!-- Спільний салатово-бірюзовий градієнт для всіх іконок сервісів -->
+        <svg width="0" height="0" style="position:absolute; pointer-events:none;">
+            <defs>
+                <linearGradient id="lpnu-grad" x1="0%" y1="0%" x2="30%" y2="100%">
+                    <stop offset="0%" stop-color="#87C954"/>
+                    <stop offset="50%" stop-color="#38B28E"/>
+                    <stop offset="100%" stop-color="#1E8BB8"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
         <div class="services-grid">
+            <!-- 1. Поселення вступників (будівля + кружок з одиницею) -->
             <div class="service-card" onclick="showToast('Поселення вступників наразі закрите')">
                 <svg class="service-icon" viewBox="0 0 36 36" fill="none">
-                    <rect x="7" y="6" width="16" height="24" rx="2.5" stroke="#22A094" stroke-width="2"/>
-                    <path d="M12 13h6M12 18h6M12 23h4" stroke="#22A094" stroke-width="2" stroke-linecap="round"/>
-                    <circle cx="25" cy="11" r="5" fill="#E6F7F5" stroke="#22A094" stroke-width="1.8"/>
-                    <path d="M23.5 11l1.2 1.2 2.3-2.4" stroke="#22A094" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Контур будівлі -->
+                    <path d="M10 17.5V29C10 29.8 10.7 30.5 11.5 30.5H26.5C27.3 30.5 28 29.8 28 29V9.5C28 8.7 27.3 8 26.5 8H17.5" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Двері -->
+                    <path d="M16.5 30.5V24.5H21.5V30.5" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Вікна -->
+                    <rect x="20.5" y="13" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <rect x="20.5" y="18" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <rect x="15" y="18" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <!-- Кружечок з цифрою 1 -->
+                    <circle cx="11.5" cy="11" r="5.5" stroke="url(#lpnu-grad)" stroke-width="2"/>
+                    <path d="M10.4 9.6L11.7 8.6V13.4" stroke="url(#lpnu-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <div class="service-name">Поселення вступників</div>
             </div>
 
+            <!-- 2. Поселення студентів (будівля + стрілка входу) -->
             <div class="service-card" onclick="showToast('Сервіс поселення студентів тимчасово недоступний')">
                 <svg class="service-icon" viewBox="0 0 36 36" fill="none">
-                    <rect x="11" y="6" width="16" height="24" rx="2.5" stroke="#22A094" stroke-width="2"/>
-                    <path d="M16 14h6M16 19h6M19 30v-5h4v5" stroke="#22A094" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M5 18h8M10 15l3 3-3 3" stroke="#1E88E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Контур будівлі -->
+                    <path d="M12 10.5V9.5C12 8.7 12.7 8 13.5 8H26.5C27.3 8 28 8.7 28 9.5V29C28 29.8 27.3 30.5 26.5 30.5H13.5C12.7 30.5 12 29.8 12 29V22" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Двері -->
+                    <path d="M17.5 30.5V24.5H22.5V30.5" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Вікна -->
+                    <rect x="17" y="13" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <rect x="21.5" y="13" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <rect x="21.5" y="18" width="2.2" height="2.2" rx="0.5" fill="url(#lpnu-grad)"/>
+                    <!-- Стрілка входу -->
+                    <path d="M6.5 16.5H16.5M13.5 13.5L16.8 16.5L13.5 19.5" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <div class="service-name">Поселення студентів</div>
             </div>
 
+            <!-- 3. Сервіси Колегії та профкому (емблема з перехрещеними стрічками) -->
             <div class="service-card" onclick="showToast('Розділ Колегії та профкому оновлюється')">
                 <svg class="service-icon" viewBox="0 0 36 36" fill="none">
-                    <path d="M10 8l8 5 8-5M10 28l8-5 8 5" stroke="#22A094" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="11" y="13" width="14" height="10" rx="2" stroke="#1E88E5" stroke-width="2"/>
+                    <!-- Перехрещені діагональні стрічки -->
+                    <path d="M10.5 7.5L25.5 26.5C26.2 27.4 25.6 28.8 24.4 28.8H22.2L10.5 13.5V7.5Z" stroke="url(#lpnu-grad)" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path d="M25.5 7.5L10.5 26.5C9.8 27.4 10.4 28.8 11.6 28.8H13.8L25.5 13.5V7.5Z" stroke="url(#lpnu-grad)" stroke-width="1.9" stroke-linejoin="round"/>
+                    <!-- Центральний щит -->
+                    <path d="M13 11.5H23V18.5C23 22 18 24.5 18 24.5C18 24.5 13 22 13 18.5V11.5Z" fill="#FFFFFF" stroke="url(#lpnu-grad)" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M16 16.5H20M18 14.5V19.5" stroke="url(#lpnu-grad)" stroke-width="1.8" stroke-linecap="round"/>
                 </svg>
                 <div class="service-name">Сервіси Колегії та профкому</div>
             </div>
