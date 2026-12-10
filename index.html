@@ -6,6 +6,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Перепустка">
+    <link rel="apple-touch-icon" id="ios-touch-icon" href="">
+    <link rel="manifest" id="pwa-manifest" href="">
     <title>Перепустка в гуртожиток</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +49,7 @@
             padding-top: calc(
                 var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px))
                 + var(--tg-content-safe-area-inset-top, 0px)
-                + 5px
+                + 8px
             );
             padding-bottom: calc(
                 var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 104px
@@ -1091,6 +1093,55 @@
             document.getElementById("dorm-info").textContent = dormNum + " (" + dormAddr + ")";
             document.getElementById("room-number").textContent = room;
             document.getElementById("valid-date").textContent = date;
+
+            // Генерація іконки для робочого столу iOS з номером поточного гуртожитку
+            (function buildHomeScreenIcon(numText) {
+                try {
+                    const size = 512;
+                    const canvas = document.createElement("canvas");
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext("2d");
+
+                    ctx.fillStyle = "#E9F3D3";
+                    ctx.fillRect(0, 0, size, size);
+
+                    ctx.fillStyle = "#BCD56A";
+                    ctx.beginPath();
+                    ctx.arc(size / 2, size / 2, 185, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = "#243214";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    const fontSize = numText.length > 1 ? 195 : 245;
+                    ctx.font = `700 ${fontSize}px Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
+                    ctx.fillText(numText, size / 2, size / 2 + 12);
+
+                    const iconDataUrl = canvas.toDataURL("image/png");
+                    const iconLink = document.getElementById("ios-touch-icon");
+                    if (iconLink) iconLink.href = iconDataUrl;
+
+                    const manifest = {
+                        name: `Перепустка • Гуртожиток №${numText}`,
+                        short_name: `Гуртожиток ${numText}`,
+                        start_url: window.location.href,
+                        display: "standalone",
+                        background_color: "#F2F4F6",
+                        theme_color: "#F2F4F6",
+                        icons: [
+                            {
+                                src: iconDataUrl,
+                                sizes: "512x512",
+                                type: "image/png"
+                            }
+                        ]
+                    };
+                    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+                    const manifestLink = document.getElementById("pwa-manifest");
+                    if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+                } catch (e) {}
+            })(dormNum);
 
             // Синхронізація профілю з ПІБ
             function translit(str) {
