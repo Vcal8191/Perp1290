@@ -46,8 +46,8 @@
             min-height: 100dvh;
             padding-top: calc(
                 var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px))
-                + var(--tg-content-safe-area-inset-top, 52px)
-                + 10px
+                + var(--tg-content-safe-area-inset-top, 0px)
+                + 8px
             );
             padding-bottom: calc(
                 var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 104px
@@ -506,8 +506,8 @@
         }
 
         .service-icon {
-            width: 42px;
-            height: 42px;
+            width: 38px;
+            height: 38px;
             flex-shrink: 0;
             margin-bottom: 14px;
         }
@@ -1001,6 +1001,9 @@
                     const mobile = ['ios', 'android'].includes(tg.platform);
                     const supported = tg.isVersionAtLeast ? tg.isVersionAtLeast('8.0') : false;
                     if (mobile && supported && tg.requestFullscreen) tg.requestFullscreen();
+                    if (mobile && (!tg.contentSafeAreaInset || !tg.contentSafeAreaInset.top)) {
+                        document.documentElement.style.setProperty('--tg-content-safe-area-inset-top', '52px');
+                    }
                 } catch (e) {}
                 try { if (tg.setHeaderColor) tg.setHeaderColor('#F2F4F6'); } catch (e) {}
                 try { if (tg.setBackgroundColor) tg.setBackgroundColor('#F2F4F6'); } catch (e) {}
@@ -1034,9 +1037,9 @@
             ];
             const ROOMS = ["114а", "208б", "315", "412а", "509б", "324"];
             const ACADEMIC_PROFILES = [
-                { inst: "ІКНІ", group: "ОІ-23", code: "oi" },
+                { inst: "ІКНІ", group: "ОІ-16", code: "oi" },
                 { inst: "ІКНІ", group: "КН-12", code: "kn" },
-                { inst: "ІКТА", group: "КІ-21", code: "ki" },
+                { inst: "ІКТА", group: "КІ-14", code: "ki" },
                 { inst: "ІАРД", group: "АР-11", code: "ar" },
                 { inst: "ІНЕМ", group: "МЕ-15", code: "me" }
             ];
