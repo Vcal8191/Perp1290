@@ -1137,11 +1137,18 @@
             const date = /^\d{2}\.\d{2}\.\d{4}$/.test(rawDate) ? rawDate : DEFAULT_DATE;
             const photoData = params.get("photo") || "";
 
-            // Підстановка фото студента (якщо передано коректний data:image/)
-            if (photoData.startsWith("data:image/")) {
+          // Підстановка фото студента (підтримує компактний формат w: та повний data:image/)
+            let resolvedPhotoSrc = "";
+            if (photoData.startsWith("w:")) {
+                resolvedPhotoSrc = "data:image/webp;base64," + photoData.slice(2);
+            } else if (photoData.startsWith("data:image/")) {
+                resolvedPhotoSrc = photoData;
+            }
+
+            if (resolvedPhotoSrc) {
                 const photoBox = document.getElementById("student-photo-box");
                 const img = document.createElement("img");
-                img.src = photoData;
+                img.src = resolvedPhotoSrc;
                 img.alt = "";
                 photoBox.replaceChildren(img);
             }
