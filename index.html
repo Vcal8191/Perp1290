@@ -110,7 +110,7 @@
             opacity: 0.22;
             mix-blend-mode: multiply;
             background-repeat: repeat;
-            background-size: 180px 180px;
+            background-size: 195px 195px;
         }
 
         .watermark {
@@ -1187,7 +1187,7 @@
                         data[i] = shade;
                         data[i + 1] = shade + 10;
                         data[i + 2] = shade;
-                        data[i + 3] = Math.random() > 0.35 ? Math.floor(Math.random() * 65) : 0;
+                        data[i + 3] = Math.random() > 0.30 ? Math.floor(Math.random() * 65) : 0;
                     }
                     ctx.putImageData(imgData, 0, 0);
                     grainEl.style.backgroundImage = `url(${canvas.toDataURL("image/png")})`;
