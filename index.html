@@ -99,7 +99,7 @@
             max-height: 515px;
         }
 
-        /* Паперовий зернистий шум поверх картки */
+/* Паперовий зернистий шум поверх картки */
         .paper-grain {
             position: absolute;
             inset: 0;
@@ -107,10 +107,10 @@
             height: 100%;
             pointer-events: none;
             z-index: 4;
-            opacity: 0.28;
-            mix-blend-mode: overlay;
+            opacity: 0.22;
+            mix-blend-mode: multiply;
             background-repeat: repeat;
-            background-size: 120px 120px;
+            background-size: 180px 180px;
         }
 
         .watermark {
@@ -144,8 +144,8 @@
 
         .dorm-badge-num {
             font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            font-size: 32px;
-            font-weight: 400;
+            font-size: 34px;
+            font-weight: 500;
             color: #2A381A;
             line-height: 1;
             display: inline-block;
@@ -1168,12 +1168,12 @@
             document.getElementById("room-number").textContent = room;
             document.getElementById("valid-date").textContent = date;
 
-            // Генерація паперової текстури (шуму) через Canvas для стабільної роботи на iOS
+// Генерація паперової текстури (шуму) через Canvas
             (function applyPaperTexture() {
                 try {
                     const grainEl = document.querySelector(".paper-grain");
                     if (!grainEl) return;
-                    const size = 120;
+                    const size = 90;
                     const canvas = document.createElement("canvas");
                     canvas.width = size;
                     canvas.height = size;
@@ -1182,12 +1182,12 @@
                     const data = imgData.data;
 
                     for (let i = 0; i < data.length; i += 4) {
-                        // Контрастні світлі та темні піксельні вкраплення як на папері
-                        const v = Math.random() > 0.5 ? 255 : 40;
-                        data[i] = v;
-                        data[i + 1] = v;
-                        data[i + 2] = v;
-                        data[i + 3] = Math.floor(Math.random() * 55);
+                        // Темні паперові вкраплення різної щільності для mix-blend-mode: multiply
+                        const shade = Math.floor(Math.random() * 140);
+                        data[i] = shade;
+                        data[i + 1] = shade + 10;
+                        data[i + 2] = shade;
+                        data[i + 3] = Math.random() > 0.35 ? Math.floor(Math.random() * 65) : 0;
                     }
                     ctx.putImageData(imgData, 0, 0);
                     grainEl.style.backgroundImage = `url(${canvas.toDataURL("image/png")})`;
