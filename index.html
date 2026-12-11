@@ -107,10 +107,10 @@
             height: 100%;
             pointer-events: none;
             z-index: 4;
-            opacity: 0.14;
-            mix-blend-mode: multiply;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-            background-size: 140px 140px;
+            opacity: 0.28;
+            mix-blend-mode: overlay;
+            background-repeat: repeat;
+            background-size: 120px 120px;
         }
 
         .watermark {
@@ -1167,6 +1167,32 @@
             document.getElementById("dorm-info").textContent = dormNum + ", " + dormAddr;
             document.getElementById("room-number").textContent = room;
             document.getElementById("valid-date").textContent = date;
+
+            // Генерація паперової текстури (шуму) через Canvas для стабільної роботи на iOS
+            (function applyPaperTexture() {
+                try {
+                    const grainEl = document.querySelector(".paper-grain");
+                    if (!grainEl) return;
+                    const size = 120;
+                    const canvas = document.createElement("canvas");
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext("2d");
+                    const imgData = ctx.createImageData(size, size);
+                    const data = imgData.data;
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        // Контрастні світлі та темні піксельні вкраплення як на папері
+                        const v = Math.random() > 0.5 ? 255 : 40;
+                        data[i] = v;
+                        data[i + 1] = v;
+                        data[i + 2] = v;
+                        data[i + 3] = Math.floor(Math.random() * 55);
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    grainEl.style.backgroundImage = `url(${canvas.toDataURL("image/png")})`;
+                } catch (e) {}
+            })();
 
             // Генерація iOS іконки з номером гуртожитку
             (function buildHomeScreenIcon(numText) {
