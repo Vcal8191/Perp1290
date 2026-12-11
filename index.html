@@ -12,17 +12,17 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --page-bg: #F2F4F6;
-            --card-bg: #E9F3D3;
-            --ink-strong: #243214;
-            --ink-label: #55693D;
-            --ink-value: #3A4B26;
-            --line: #BFDA94;
-            --badge-bg: #BCD56A;
-            --marquee-bg: #6A9F2A;
+            --card-bg: #E7F1D1;
+            --ink-strong: #233015;
+            --ink-label: #4C5E39;
+            --ink-value: #324222;
+            --line: #BDDA8D;
+            --badge-bg: #CBE09E;
+            --marquee-bg: #79AD36;
             --accent: #2B87D3;
             --accent-bg: #EAF5FC;
             --nav-idle: #9AA3AF;
@@ -49,7 +49,7 @@
             padding-top: calc(
                 var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px))
                 + var(--tg-content-safe-area-inset-top, 0px)
-                + 5px
+                + 8px
             );
             padding-bottom: calc(
                 var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 104px
@@ -77,48 +77,62 @@
         }
 
         .page-title {
-            font-size: 30px;
+            font-size: 29px;
             font-weight: 600;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             color: #111;
-            letter-spacing: -0.6px;
+            letter-spacing: -0.5px;
         }
 
         /* ───────────── ВКЛАДКА: ДОКУМЕНТИ (ПЕРЕПУСТКА) ───────────── */
         .pass-card {
             background-color: var(--card-bg);
-            border-radius: 24px;
-            padding: 26px 0 28px;
+            border-radius: 22px;
+            padding: 22px 0 22px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 6px 24px rgba(30, 50, 10, 0.06);
-            flex-grow: 1;
+            box-shadow: 0 6px 22px rgba(30, 50, 10, 0.05);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            max-height: 590px;
+            min-height: 485px;
+            max-height: 515px;
+        }
+
+        /* Паперовий зернистий шум поверх картки */
+        .paper-grain {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0.14;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+            background-size: 140px 140px;
         }
 
         .watermark {
             position: absolute;
-            top: 28px;
-            right: 10px;
-            width: 245px;
-            height: 245px;
+            top: 26px;
+            right: 44px;
+            width: 220px;
+            height: 220px;
             object-fit: contain;
             pointer-events: none;
             z-index: 1;
-            filter: saturate(140%) brightness(95%);
-            opacity: 0.20;
+            filter: grayscale(100%) contrast(105%);
+            opacity: 0.15;
             mix-blend-mode: multiply;
         }
 
         .dorm-badge {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 62px;
-            height: 62px;
+            top: 18px;
+            right: 18px;
+            width: 56px;
+            height: 56px;
             background-color: var(--badge-bg);
             border-radius: 50%;
             display: flex;
@@ -130,80 +144,113 @@
 
         .dorm-badge-num {
             font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            font-size: 40px;
-            font-weight: 600;
-            color: #243214;
+            font-size: 32px;
+            font-weight: 400;
+            color: #2A381A;
             line-height: 1;
             display: inline-block;
-            letter-spacing: 0;
-            transform: scale(1.2, 1.25);
-            transform-origin: center;
+            letter-spacing: -0.5px;
         }
 
         .dorm-badge.two-digits .dorm-badge-num {
-            font-size: 30px;
+            font-size: 25px;
             letter-spacing: -1px;
-            transform: scale(1.05, 1.2);
+        }
+
+        .student-photo-box {
+            position: absolute;
+            top: 132px;
+            right: 18px;
+            width: 106px;
+            height: 134px;
+            border-radius: 12px;
+            border: 1.5px solid #B5D380;
+            background-color: #F4F6F2;
+            overflow: hidden;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .student-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 54px;
+            height: 54px;
+            fill: #B8C4AE;
         }
 
         .card-content {
-            padding: 0 24px;
+            padding: 0 20px;
             position: relative;
             z-index: 2;
         }
 
         .card-header {
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.14;
-            letter-spacing: -0.4px;
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.3px;
             color: var(--ink-strong);
-            margin-bottom: 24px;
-            padding-right: 72px;
+            margin-bottom: 18px;
+            padding-right: 68px;
         }
 
-        .info-block { margin-bottom: 18px; }
+        .info-block {
+            margin-bottom: 13px;
+        }
+
+        .info-block.with-photo {
+            padding-right: 118px;
+        }
 
         .info-label {
-            font-size: 16px;
-            font-weight: 500;
+            font-size: 14px;
+            font-weight: 400;
             color: var(--ink-label);
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
 
         .info-value {
-            font-size: 17.5px;
-            font-weight: 600;
+            font-size: 14.5px;
+            font-weight: 500;
             color: var(--ink-value);
+            line-height: 1.28;
             letter-spacing: -0.1px;
             overflow-wrap: anywhere;
         }
 
         .divider {
-            height: 2px;
+            height: 1.5px;
             border-radius: 1px;
             background-color: var(--line);
-            margin: 20px 0;
+            margin: 16px 0 14px;
         }
 
         .university-name {
-            font-size: 17.5px;
+            font-size: 15px;
             font-weight: 400;
-            line-height: 1.4;
-            letter-spacing: 0.2px;
+            line-height: 1.35;
+            letter-spacing: 0.1px;
             color: var(--ink-label);
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .marquee-wrapper {
             background-color: var(--marquee-bg);
             color: #fff;
-            padding: 8px 0;
+            padding: 6px 0;
             overflow: hidden;
             white-space: nowrap;
             position: relative;
             z-index: 2;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
 
         .marquee-track {
@@ -219,9 +266,9 @@
         }
 
         .marquee-item {
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.2px;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.15px;
             padding-right: 12px;
         }
 
@@ -235,11 +282,11 @@
         }
 
         .student-name {
-            padding: 0 24px;
-            font-size: 27px;
+            padding: 0 20px;
+            font-size: 23.5px;
             font-weight: 400;
-            line-height: 1.22;
-            letter-spacing: 0.4px;
+            line-height: 1.24;
+            letter-spacing: 0.2px;
             color: #2A3818;
             position: relative;
             z-index: 2;
@@ -805,8 +852,16 @@
         <div class="page-title">Документи</div>
 
         <div class="pass-card">
+            <div class="paper-grain"></div>
+
             <div class="dorm-badge" id="dorm-badge-wrap">
                 <span class="dorm-badge-num" id="dorm-badge"></span>
+            </div>
+
+            <div class="student-photo-box" id="student-photo-box">
+                <svg class="photo-placeholder" viewBox="0 0 24 24">
+                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                </svg>
             </div>
 
             <img src="./gerb.png" alt="" class="watermark" onerror="this.style.display='none'">
@@ -817,13 +872,13 @@
                     <div class="info-label">Гуртожиток:</div>
                     <div class="info-value" id="dorm-info"></div>
                 </div>
-                <div class="info-block">
+                <div class="info-block with-photo">
+                    <div class="info-label">Кімната:</div>
+                    <div class="info-value" id="room-number"></div>
+                </div>
+                <div class="info-block with-photo">
                     <div class="info-label">Дійсний до:</div>
                     <div class="info-value" id="valid-date"></div>
-                </div>
-                <div class="info-block">
-                    <div class="info-label">Проживає в:</div>
-                    <div class="info-value" id="room-number"></div>
                 </div>
                 <div class="divider"></div>
                 <div class="university-name">
@@ -906,9 +961,9 @@
         <div class="page-title">Профіль</div>
 
         <div class="profile-card">
-            <div class="avatar-circle" id="profile-initials">ВК</div>
-            <div class="profile-name" id="profile-fullname">Соломія Ковальчук</div>
-            <div class="profile-email" id="profile-email">solomiia.kovalchuk.PP.2026@lpnu.ua</div>
+            <div class="avatar-circle" id="profile-initials">СП</div>
+            <div class="profile-name" id="profile-fullname">Студент Політехніки</div>
+            <div class="profile-email" id="profile-email">student.oi.2026@lpnu.ua</div>
 
             <div class="profile-divider"></div>
 
@@ -956,7 +1011,7 @@
             </div>
         </div>
 
-        <div class="app-version">1.3.1</div>
+        <div class="app-version">1.4.0</div>
     </section>
 
     <!-- НИЖНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
@@ -1047,7 +1102,7 @@
             ];
 
             const DEFAULT_DATE = "31.08.2027";
-            const STORAGE_KEY = "dorm_pass_defaults_v4";
+            const STORAGE_KEY = "dorm_pass_defaults_v5";
 
             const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
@@ -1069,7 +1124,9 @@
             const clean = (value, max) =>
                 (value || "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
-            const params = new URLSearchParams(window.location.search);
+            // Зчитуємо параметри або з #хешу, або зі звичайного ?query
+            const rawHash = window.location.hash ? window.location.hash.slice(1) : "";
+            const params = new URLSearchParams(rawHash || window.location.search);
             const defaults = getDefaults();
 
             const name = clean(params.get("name"), 60) || defaults.name;
@@ -1078,8 +1135,18 @@
             const room = clean(params.get("room"), 8) || defaults.room;
             const rawDate = clean(params.get("date"), 10);
             const date = /^\d{2}\.\d{2}\.\d{4}$/.test(rawDate) ? rawDate : DEFAULT_DATE;
+            const photoData = params.get("photo") || "";
 
-            // Заповнення перепустки
+            // Підстановка фото студента (якщо передано коректний data:image/)
+            if (photoData.startsWith("data:image/")) {
+                const photoBox = document.getElementById("student-photo-box");
+                const img = document.createElement("img");
+                img.src = photoData;
+                img.alt = "";
+                photoBox.replaceChildren(img);
+            }
+
+            // Заповнення перепустки (новий формат: кома замість дужок, кімната перед датою)
             const nameEl = document.getElementById("student-name");
             nameEl.replaceChildren();
             const parts = name.split(" ").slice(0, 4);
@@ -1090,11 +1157,11 @@
 
             document.getElementById("dorm-badge").textContent = dormNum;
             if (dormNum.length > 1) document.getElementById("dorm-badge-wrap").classList.add("two-digits");
-            document.getElementById("dorm-info").textContent = dormNum + " (" + dormAddr + ")";
+            document.getElementById("dorm-info").textContent = dormNum + ", " + dormAddr;
             document.getElementById("room-number").textContent = room;
             document.getElementById("valid-date").textContent = date;
 
-            // Генерація іконки для робочого столу iOS з номером поточного гуртожитку
+            // Генерація iOS іконки з номером гуртожитку
             (function buildHomeScreenIcon(numText) {
                 try {
                     const size = 512;
@@ -1103,19 +1170,19 @@
                     canvas.height = size;
                     const ctx = canvas.getContext("2d");
 
-                    ctx.fillStyle = "#E9F3D3";
+                    ctx.fillStyle = "#E7F1D1";
                     ctx.fillRect(0, 0, size, size);
 
-                    ctx.fillStyle = "#BCD56A";
+                    ctx.fillStyle = "#CBE09E";
                     ctx.beginPath();
                     ctx.arc(size / 2, size / 2, 185, 0, Math.PI * 2);
                     ctx.fill();
 
-                    ctx.fillStyle = "#243214";
+                    ctx.fillStyle = "#2A381A";
                     ctx.textAlign = "center";
                     ctx.textBaseline = "middle";
                     const fontSize = numText.length > 1 ? 195 : 245;
-                    ctx.font = `700 ${fontSize}px Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
+                    ctx.font = `500 ${fontSize}px Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
                     ctx.fillText(numText, size / 2, size / 2 + 12);
 
                     const iconDataUrl = canvas.toDataURL("image/png");
