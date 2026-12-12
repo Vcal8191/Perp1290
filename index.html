@@ -21,7 +21,7 @@
             --ink-label: #4C5E39;
             --ink-value: #324222;
             --line: #BDDA8D;
-            --badge-bg: #CBE09E;
+            --badge-bg: #D5E4B2;
             --marquee-bg: #79AD36;
             --accent: #2B87D3;
             --accent-bg: #EAF5FC;
@@ -99,7 +99,7 @@
             max-height: 515px;
         }
 
-/* Паперовий зернистий шум поверх картки */
+        /* Паперовий зернистий шум поверх картки */
         .paper-grain {
             position: absolute;
             inset: 0;
@@ -129,10 +129,10 @@
 
         .dorm-badge {
             position: absolute;
-            top: 18px;
-            right: 18px;
-            width: 56px;
-            height: 56px;
+            top: 16px;
+            right: 16px;
+            width: 62px;
+            height: 62px;
             background-color: var(--badge-bg);
             border-radius: 50%;
             display: flex;
@@ -144,20 +144,20 @@
 
         .dorm-badge-num {
             font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            font-size: 34px;
+            font-size: 38px;
             font-weight: 500;
-            color: #2A381A;
+            color: #344423;
             line-height: 1;
             display: inline-block;
             letter-spacing: -0.5px;
         }
 
         .dorm-badge.two-digits .dorm-badge-num {
-            font-size: 25px;
+            font-size: 28px;
             letter-spacing: -1px;
         }
 
-    .student-photo-box {
+        .student-photo-box {
             position: absolute;
             top: 105px;
             right: 18px;
@@ -199,7 +199,7 @@
             letter-spacing: -0.3px;
             color: var(--ink-strong);
             margin-bottom: 18px;
-            padding-right: 68px;
+            padding-right: 74px;
         }
 
         .info-block {
@@ -1124,7 +1124,6 @@
             const clean = (value, max) =>
                 (value || "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
-            // Зчитуємо параметри або з #хешу, або зі звичайного ?query
             const rawHash = window.location.hash ? window.location.hash.slice(1) : "";
             const params = new URLSearchParams(rawHash || window.location.search);
             const defaults = getDefaults();
@@ -1137,7 +1136,6 @@
             const date = /^\d{2}\.\d{2}\.\d{4}$/.test(rawDate) ? rawDate : DEFAULT_DATE;
             const photoData = params.get("photo") || "";
 
-          // Підстановка фото студента (підтримує компактний формат w: та повний data:image/)
             let resolvedPhotoSrc = "";
             if (photoData.startsWith("w:")) {
                 resolvedPhotoSrc = "data:image/webp;base64," + photoData.slice(2);
@@ -1153,7 +1151,6 @@
                 photoBox.replaceChildren(img);
             }
 
-            // Заповнення перепустки (новий формат: кома замість дужок, кімната перед датою)
             const nameEl = document.getElementById("student-name");
             nameEl.replaceChildren();
             const parts = name.split(" ").slice(0, 4);
@@ -1168,7 +1165,6 @@
             document.getElementById("room-number").textContent = room;
             document.getElementById("valid-date").textContent = date;
 
-// Генерація паперової текстури (шуму) через Canvas
             (function applyPaperTexture() {
                 try {
                     const grainEl = document.querySelector(".paper-grain");
@@ -1182,7 +1178,6 @@
                     const data = imgData.data;
 
                     for (let i = 0; i < data.length; i += 4) {
-                        // Темні паперові вкраплення різної щільності для mix-blend-mode: multiply
                         const shade = Math.floor(Math.random() * 140);
                         data[i] = shade;
                         data[i + 1] = shade + 10;
@@ -1194,7 +1189,6 @@
                 } catch (e) {}
             })();
 
-            // Генерація iOS іконки з номером гуртожитку
             (function buildHomeScreenIcon(numText) {
                 try {
                     const size = 512;
@@ -1206,12 +1200,12 @@
                     ctx.fillStyle = "#E7F1D1";
                     ctx.fillRect(0, 0, size, size);
 
-                    ctx.fillStyle = "#CBE09E";
+                    ctx.fillStyle = "#D5E4B2";
                     ctx.beginPath();
                     ctx.arc(size / 2, size / 2, 185, 0, Math.PI * 2);
                     ctx.fill();
 
-                    ctx.fillStyle = "#2A381A";
+                    ctx.fillStyle = "#344423";
                     ctx.textAlign = "center";
                     ctx.textBaseline = "middle";
                     const fontSize = numText.length > 1 ? 195 : 245;
@@ -1243,7 +1237,6 @@
                 } catch (e) {}
             })(dormNum);
 
-            // Синхронізація профілю з ПІБ
             function translit(str) {
                 const map = {
                     'а':'a','б':'b','в':'v','г':'h','ґ':'g','д':'d','е':'e','є':'ie','ж':'zh','з':'z',
@@ -1267,7 +1260,6 @@
             document.getElementById("profile-inst").textContent = acad.inst;
             document.getElementById("profile-group").textContent = acad.group;
 
-            // Біжучий рядок
             const track = document.getElementById("marquee-track");
             const text = "\u2022 Перепустка дійсна до " + date;
             for (let g = 0; g < 2; g++) {
@@ -1282,7 +1274,6 @@
                 track.appendChild(group);
             }
 
-            // Перемикання вкладок
             document.querySelectorAll(".nav-item").forEach((el) => {
                 el.addEventListener("click", () => {
                     const targetId = el.getAttribute("data-target");
@@ -1294,7 +1285,6 @@
                 });
             });
 
-            // Індикатори каруселі подій на Головній
             const eventsCarousel = document.getElementById("events-carousel");
             const eventDots = document.querySelectorAll("#events-dots .dot");
             if (eventsCarousel && eventDots.length) {
