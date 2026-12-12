@@ -84,7 +84,6 @@
             letter-spacing: -0.5px;
         }
 
-        /* ───────────── ВКЛАДКА: ДОКУМЕНТИ (ПЕРЕПУСТКА) ───────────── */
         .pass-card {
             background-color: var(--card-bg);
             border-radius: 22px;
@@ -99,7 +98,6 @@
             max-height: 515px;
         }
 
-        /* Паперовий зернистий шум поверх картки */
         .paper-grain {
             position: absolute;
             inset: 0;
@@ -143,7 +141,6 @@
         }
 
         .dorm-badge-num {
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             font-size: 38px;
             font-weight: 500;
             color: #344423;
@@ -167,11 +164,14 @@
             border: 1.5px solid #B5D380;
             background-color: #F4F6F2;
             overflow: hidden;
-            z-index: 3;
+            z-index: 5;
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
         }
+
+        .student-photo-box:active { opacity: 0.85; }
 
         .student-photo-box img {
             width: 100%;
@@ -202,13 +202,8 @@
             padding-right: 74px;
         }
 
-        .info-block {
-            margin-bottom: 13px;
-        }
-
-        .info-block.with-photo {
-            padding-right: 118px;
-        }
+        .info-block { margin-bottom: 13px; }
+        .info-block.with-photo { padding-right: 118px; }
 
         .info-label {
             font-size: 14px;
@@ -293,7 +288,6 @@
             overflow-wrap: anywhere;
         }
 
-        /* ───────────── ВКЛАДКА: ГОЛОВНА ───────────── */
         .uni-header {
             font-size: 20px;
             font-weight: 600;
@@ -334,7 +328,7 @@
 
         .carousel-scroll::-webkit-scrollbar { display: none; }
 
-        .event-card {
+        .event-card, .news-card {
             flex: 0 0 88%;
             scroll-snap-align: start;
             background: #FFFFFF;
@@ -438,16 +432,6 @@
             transform: scale(1.15);
         }
 
-        .news-card {
-            flex: 0 0 88%;
-            scroll-snap-align: start;
-            background: #FFFFFF;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-            cursor: pointer;
-        }
-
         .news-cover {
             height: 135px;
             background: linear-gradient(125deg, #27374D 0%, #3E5879 55%, #1C4E9C 100%);
@@ -471,9 +455,7 @@
             font-weight: 600;
         }
 
-        .news-body {
-            padding: 12px 16px 16px;
-        }
+        .news-body { padding: 12px 16px 16px; }
 
         .news-meta {
             font-size: 10.5px;
@@ -492,7 +474,6 @@
             line-height: 1.35;
         }
 
-        /* ───────────── ВКЛАДКА: РОЗКЛАД ───────────── */
         .schedule-loader {
             flex-grow: 1;
             display: flex;
@@ -514,9 +495,7 @@
             margin-bottom: 14px;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
         .loader-title {
             font-size: 16px;
@@ -530,7 +509,6 @@
             color: #8C95A2;
         }
 
-        /* ───────────── ВКЛАДКА: СЕРВІСИ ───────────── */
         .services-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -550,9 +528,7 @@
             transition: transform 0.12s;
         }
 
-        .service-card:active {
-            transform: scale(0.97);
-        }
+        .service-card:active { transform: scale(0.97); }
 
         .service-icon {
             width: 38px;
@@ -568,7 +544,6 @@
             line-height: 1.28;
         }
 
-        /* ───────────── ВКЛАДКА: ПРОФІЛЬ ───────────── */
         .profile-card {
             background: #FFFFFF;
             border-radius: 20px;
@@ -649,13 +624,8 @@
             transition: background 0.15s;
         }
 
-        .menu-row:active {
-            background: #F8FAFC;
-        }
-
-        .menu-row + .menu-row {
-            border-top: 1px solid #F1F4F8;
-        }
+        .menu-row:active { background: #F8FAFC; }
+        .menu-row + .menu-row { border-top: 1px solid #F1F4F8; }
 
         .menu-left {
             display: flex;
@@ -689,7 +659,6 @@
             margin-top: 6px;
         }
 
-        /* Спливаюча заглушка (Toast) */
         .toast {
             position: fixed;
             top: calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + 58px);
@@ -714,7 +683,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* ───────────── НИЖНЯ ПАНЕЛЬ НАВІГАЦІЇ ───────────── */
         .bottom-nav {
             position: fixed;
             bottom: calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 14px);
@@ -772,8 +740,9 @@
 <body>
 
     <div class="toast" id="toast">Сервіс тимчасово недоступний</div>
+    <input type="file" id="photo-picker" accept="image/*" style="display:none">
 
-    <!-- 1. ВКЛАДКА: ГОЛОВНА -->
+    <!-- 1. ГОЛОВНА -->
     <section class="tab-view" id="tab-home">
         <div class="uni-header">Національний університет<br>«Львівська політехніка»</div>
 
@@ -847,7 +816,7 @@
         </div>
     </section>
 
-    <!-- 2. ВКЛАДКА: ДОКУМЕНТИ -->
+    <!-- 2. ДОКУМЕНТИ -->
     <section class="tab-view active" id="tab-docs">
         <div class="page-title">Документи</div>
 
@@ -858,7 +827,7 @@
                 <span class="dorm-badge-num" id="dorm-badge"></span>
             </div>
 
-            <div class="student-photo-box" id="student-photo-box">
+            <div class="student-photo-box" id="student-photo-box" title="Натисніть, щоб обрати фото">
                 <svg class="photo-placeholder" viewBox="0 0 24 24">
                     <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
                 </svg>
@@ -894,7 +863,7 @@
         </div>
     </section>
 
-    <!-- 3. ВКЛАДКА: РОЗКЛАД -->
+    <!-- 3. РОЗКЛАД -->
     <section class="tab-view" id="tab-schedule">
         <div class="page-title">Розклад</div>
         <div class="schedule-loader">
@@ -904,7 +873,7 @@
         </div>
     </section>
 
-    <!-- 4. ВКЛАДКА: СЕРВІСИ -->
+    <!-- 4. СЕРВІСИ -->
     <section class="tab-view" id="tab-services">
         <div class="page-title">Сервіси</div>
 
@@ -956,7 +925,7 @@
         </div>
     </section>
 
-    <!-- 5. ВКЛАДКА: ПРОФІЛЬ -->
+    <!-- 5. ПРОФІЛЬ -->
     <section class="tab-view" id="tab-profile">
         <div class="page-title">Профіль</div>
 
@@ -1014,7 +983,7 @@
         <div class="app-version">1.4.0</div>
     </section>
 
-    <!-- НИЖНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
+    <!-- НАВІГАЦІЯ -->
     <nav class="bottom-nav">
         <div class="nav-item" data-target="tab-home">
             <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -1103,6 +1072,7 @@
 
             const DEFAULT_DATE = "31.08.2027";
             const STORAGE_KEY = "dorm_pass_defaults_v5";
+            const PHOTO_STORAGE_KEY = "dorm_pass_photo_v1";
 
             const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
@@ -1134,22 +1104,68 @@
             const room = clean(params.get("room"), 8) || defaults.room;
             const rawDate = clean(params.get("date"), 10);
             const date = /^\d{2}\.\d{2}\.\d{4}$/.test(rawDate) ? rawDate : DEFAULT_DATE;
-            const photoData = params.get("photo") || "";
 
-            let resolvedPhotoSrc = "";
-            if (photoData.startsWith("w:")) {
-                resolvedPhotoSrc = "data:image/webp;base64," + photoData.slice(2);
-            } else if (photoData.startsWith("data:image/")) {
-                resolvedPhotoSrc = photoData;
-            }
+            const photoBox = document.getElementById("student-photo-box");
+            const photoPicker = document.getElementById("photo-picker");
 
-            if (resolvedPhotoSrc) {
-                const photoBox = document.getElementById("student-photo-box");
+            function renderStudentPhoto(src) {
+                if (!src || !src.startsWith("data:image/")) return;
                 const img = document.createElement("img");
-                img.src = resolvedPhotoSrc;
+                img.src = src;
                 img.alt = "";
                 photoBox.replaceChildren(img);
             }
+
+            try {
+                const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+                if (savedPhoto) renderStudentPhoto(savedPhoto);
+            } catch (e) {}
+
+            photoBox.addEventListener("click", () => {
+                photoPicker.value = "";
+                photoPicker.click();
+            });
+
+            photoPicker.addEventListener("change", (ev) => {
+                const file = ev.target.files && ev.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const sourceImg = new Image();
+                    sourceImg.onload = () => {
+                        const targetW = 320;
+                        const targetH = 404;
+                        const canvas = document.createElement("canvas");
+                        canvas.width = targetW;
+                        canvas.height = targetH;
+                        const ctx = canvas.getContext("2d");
+
+                        const targetRatio = targetW / targetH;
+                        const srcRatio = sourceImg.width / sourceImg.height;
+                        let sx = 0, sy = 0, sw = sourceImg.width, sh = sourceImg.height;
+
+                        if (srcRatio > targetRatio) {
+                            sw = sourceImg.height * targetRatio;
+                            sx = (sourceImg.width - sw) / 2;
+                        } else {
+                            sh = sourceImg.width / targetRatio;
+                            sy = (sourceImg.height - sh) * 0.35;
+                        }
+
+                        ctx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, targetW, targetH);
+                        const compressed = canvas.toDataURL("image/jpeg", 0.85);
+                        renderStudentPhoto(compressed);
+                        try {
+                            localStorage.setItem(PHOTO_STORAGE_KEY, compressed);
+                            showToast("Фото збережено");
+                        } catch (e) {
+                            showToast("Фото встановлено");
+                        }
+                    };
+                    sourceImg.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
 
             const nameEl = document.getElementById("student-name");
             nameEl.replaceChildren();
@@ -1223,13 +1239,7 @@
                         display: "standalone",
                         background_color: "#F2F4F6",
                         theme_color: "#F2F4F6",
-                        icons: [
-                            {
-                                src: iconDataUrl,
-                                sizes: "512x512",
-                                type: "image/png"
-                            }
-                        ]
+                        icons: [{ src: iconDataUrl, sizes: "512x512", type: "image/png" }]
                     };
                     const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
                     const manifestLink = document.getElementById("pwa-manifest");
