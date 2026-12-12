@@ -1094,15 +1094,16 @@
             const clean = (value, max) =>
                 (value || "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
-            const rawHash = window.location.hash ? window.location.hash.slice(1) : "";
-            const params = new URLSearchParams(rawHash || window.location.search);
+            const searchParams = new URLSearchParams(window.location.search);
+            const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.slice(1) : "");
+            const getParam = (key) => searchParams.get(key) || hashParams.get(key);
             const defaults = getDefaults();
 
-            const name = clean(params.get("name"), 60) || defaults.name;
-            const dormNum = clean(params.get("dorm_num"), 3) || defaults.dorm.num;
-            const dormAddr = clean(params.get("dorm_addr"), 60) || defaults.dorm.addr;
-            const room = clean(params.get("room"), 8) || defaults.room;
-            const rawDate = clean(params.get("date"), 10);
+            const name = clean(getParam("name"), 60) || defaults.name;
+            const dormNum = clean(getParam("dorm_num"), 3) || defaults.dorm.num;
+            const dormAddr = clean(getParam("dorm_addr"), 60) || defaults.dorm.addr;
+            const room = clean(getParam("room"), 8) || defaults.room;
+            const rawDate = clean(getParam("date"), 10);
             const date = /^\d{2}\.\d{2}\.\d{4}$/.test(rawDate) ? rawDate : DEFAULT_DATE;
 
             const photoBox = document.getElementById("student-photo-box");
